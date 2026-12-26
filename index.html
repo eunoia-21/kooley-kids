@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3b82f6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Aktivitas Anak Ceria</title>
+  <style>
+    :root {
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --warn: #f59e0b;
+      --text: #0f172a;
+      --border: #cbd5e1;
+      --tap: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      gap: 10px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: var(--tap);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: var(--tap);
+      height: var(--tap);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      background: var(--card);
+      font-size: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border);
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .status-pill {
+      flex: 1;
+      height: var(--tap);
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .stars {
+      display: flex;
+      gap: 4px;
+      font-size: 24px;
+    }
+
+    .screen {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 240px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .menu-grid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .menu-card {
+      min-height: 112px;
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 20px;
+      font-size: 24px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 5px 0 var(--border);
+    }
+
+    .menu-card:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    .menu-emoji {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      flex-shrink: 0;
+    }
+
+    .target-banner {
+      background: var(--card);
+      border: 3px solid #93c5fd;
+      border-radius: 22px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 68px;
+      flex-shrink: 0;
+    }
+
+    .target-emoji {
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .target-label {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .field {
+      flex: 1;
+      position: relative;
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 220px;
+    }
+
+    .item {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-size: 56px;
+      line-height: 1;
+    }
+
+    .answer-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .num-btn {
+      height: 72px;
+      min-width: var(--tap);
+      border: 3px solid #60a5fa;
+      border-radius: 20px;
+      background: var(--card);
+      color: var(--primary-dark);
+      font-size: 32px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #93c5fd;
+    }
+
+    .num-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #93c5fd;
+    }
+
+    .num-btn.wrong {
+      background: #fef3c7;
+      border-color: var(--warn);
+      animation: shake 0.32s ease;
+    }
+
+    .num-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .bunny-board-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #dcfce7;
+      border: 3px solid #86efac;
+      border-radius: 26px;
+      padding: 12px;
+      min-height: 220px;
+    }
+
+    .bunny-grid {
+      display: grid;
+      gap: 8px;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .bunny-cell {
+      background: #ffffff;
+      border: 3px solid #bbf7d0;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(30px, 8vw, 48px);
+      position: relative;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .bunny-cell.obstacle {
+      background: #fef3c7;
+      border-color: #fcd34d;
+    }
+
+    .bunny-cell.finish {
+      background: #ffedd5;
+      border-color: #fdba74;
+    }
+
+    .bunny-cell.preview-step {
+      background: #eff6ff;
+      border: 3px dashed #3b82f6;
+    }
+
+    .bunny-cell.preview-blocked {
+      background: #fef3c7;
+      border: 3px dashed #f59e0b;
+    }
+
+    .preview-arrow {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(20px, 5vw, 28px);
+      opacity: 0.48;
+      pointer-events: none;
+    }
+
+    .bunny-cell.active-step {
+      background: #dbeafe;
+      border: 3px solid #3b82f6;
+      transform: scale(1.04);
+    }
+
+    .bunny-cell.bump {
+      background: #fee2e2;
+      border: 3px solid #f87171;
+      animation: shake 0.32s ease;
+    }
+
+    .queue-strip {
+      min-height: 68px;
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .queue-chip {
+      min-width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .queue-chip.running {
+      background: #fef08a;
+      border-color: #eab308;
+      transform: scale(1.08);
+    }
+
+    .arrow-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .arrow-btn {
+      height: 68px;
+      min-width: var(--tap);
+      border: 3px solid #60a5fa;
+      border-radius: 18px;
+      background: var(--card);
+      font-size: 32px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #93c5fd;
+    }
+
+    .arrow-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #93c5fd;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 68px 68px 1fr;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .secondary-btn {
+      height: 68px;
+      min-width: var(--tap);
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      background: var(--card);
+      font-size: 28px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+    }
+
+    .go-btn {
+      height: 68px;
+      border: none;
+      border-radius: 20px;
+      background: var(--success);
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .go-btn:active, .secondary-btn:active {
+      transform: translateY(3px);
+    }
+
+    .color-board-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      padding: 12px;
+      min-height: 240px;
+    }
+
+    .color-grid {
+      display: grid;
+      gap: 6px;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .color-cell {
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: clamp(18px, 4.8vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .color-cell.filled {
+      border-color: rgba(15, 23, 42, 0.25);
+      color: transparent;
+    }
+
+    .color-cell.wrong {
+      animation: shake 0.3s ease;
+      box-shadow: inset 0 0 0 3px var(--warn);
+    }
+
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .swatch-btn {
+      height: 70px;
+      min-width: var(--tap);
+      border: 4px solid #cbd5e1;
+      border-radius: 20px;
+      font-size: 28px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.16);
+    }
+
+    .swatch-btn.active {
+      transform: translateY(-3px) scale(1.04);
+      border-color: #0f172a;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border-radius: 30px;
+      padding: 26px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border: 4px solid #4ade80;
+    }
+
+    .modal-emoji {
+      font-size: 74px;
+      line-height: 1;
+    }
+
+    .modal-title {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--success);
+    }
+
+    .next-btn {
+      height: 72px;
+      border: none;
+      border-radius: 22px;
+      background: var(--success);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #15803d;
+    }
+
+    .debug-banner {
+      display: none;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div id="debugBanner" class="debug-banner"></div>
+
+    <header class="topbar">
+      <button type="button" id="btnHome" class="icon-btn" aria-label="Menu Utama" style="display:none;">🏠</button>
+      <div class="status-pill">
+        <span id="levelBadge">Lv 1</span>
+        <div id="starsBar" class="stars" aria-label="Bintang">☆ ☆ ☆</div>
+      </div>
+      <button type="button" id="btnSound" class="icon-btn" aria-label="Suara Aktif">🔊</button>
+      <button type="button" id="btnRepeat" class="icon-btn" aria-label="Ulangi Instruksi">🔁</button>
+    </header>
+
+    <main id="screenMenu" class="screen active">
+      <div class="menu-grid">
+        <button type="button" class="menu-card" data-game="count">
+          <div class="menu-emoji">🍎</div>
+          <div>Hitung Benda</div>
+        </button>
+        <button type="button" class="menu-card" data-game="bunny">
+          <div class="menu-emoji">🐰</div>
+          <div>Bantu Kelinci</div>
+        </button>
+        <button type="button" class="menu-card" data-game="color">
+          <div class="menu-emoji">🎨</div>
+          <div>Warna Angka</div>
+        </button>
+      </div>
+    </main>
+
+    <section id="screenCount" class="screen">
+      <div class="target-banner">
+        <span id="targetEmoji" class="target-emoji">🍎</span>
+        <span id="targetName" class="target-label">Apel</span>
+      </div>
+      <div id="countField" class="field"></div>
+      <div id="answerRow" class="answer-row"></div>
+    </section>
+
+    <section id="screenBunny" class="screen">
+      <div class="bunny-board-wrap">
+        <div id="bunnyGrid" class="bunny-grid"></div>
+      </div>
+      <div id="queueStrip" class="queue-strip"></div>
+      <div class="arrow-row">
+        <button type="button" class="arrow-btn" data-dir="U" aria-label="Atas">⬆️</button>
+        <button type="button" class="arrow-btn" data-dir="D" aria-label="Bawah">⬇️</button>
+        <button type="button" class="arrow-btn" data-dir="L" aria-label="Kiri">⬅️</button>
+        <button type="button" class="arrow-btn" data-dir="R" aria-label="Kanan">➡️</button>
+      </div>
+      <div class="action-row">
+        <button type="button" id="btnUndo" class="secondary-btn" aria-label="Hapus Langkah">⌫</button>
+        <button type="button" id="btnClear" class="secondary-btn" aria-label="Ulangi Panah">🗑️</button>
+        <button type="button" id="btnGo" class="go-btn">Jalan ▶️</button>
+      </div>
+    </section>
+
+    <section id="screenColor" class="screen">
+      <div class="target-banner">
+        <span id="colorShapeEmoji" class="target-emoji">❤️</span>
+        <span id="colorShapeName" class="target-label">Hati</span>
+      </div>
+      <div class="color-board-wrap">
+        <div id="colorGrid" class="color-grid"></div>
+      </div>
+      <div id="paletteRow" class="palette-row"></div>
+    </section>
+  </div>
+
+  <div id="celebrateOverlay" class="overlay">
+    <div class="modal">
+      <div id="modalEmoji" class="modal-emoji">🌟</div>
+      <div id="modalTitle" class="modal-title">Hebat!</div>
+      <button type="button" id="btnNext" class="next-btn">Lanjut ➡️</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const debugBanner = document.getElementById("debugBanner");
+      function showDebugError(msg) {
+        if (!debugBanner) return;
+        debugBanner.style.display = "block";
+        debugBanner.textContent = "Error: " + msg;
+      }
+      window.addEventListener("error", (e) => showDebugError(e.message || "Script error"));
+      window.addEventListener("unhandledrejection", (e) => showDebugError(String(e.reason || "Promise error")));
+
+      const STORAGE_KEY = "aktivitas_anak_v1_state";
+      let audioCtx = null;
+      let hasUserInteracted = false;
+
+      const state = {
+        screen: "menu",
+        soundOn: true,
+        lastInstruction: "Halo! Yuk pilih permainan seru!",
+        lastMood: "cheer",
+        progress: {
+          count: { level: 1, stars: 0 },
+          bunny: { level: 1, stars: 0 },
+          color: { level: 1, stars: 0 }
+        },
+        currentQuestion: null,
+        bunnyLevel: null,
+        bunnyQueue: [],
+        runningSteps: [],
+        bumpCell: null,
+        colorLevel: null,
+        selectedColorCode: 1,
+        locked: false
+      };
+
+      const OBJECTS = [
+        { id: "apple", emoji: "🍎", name: "Apel" },
+        { id: "duck", emoji: "🐤", name: "Bebek" },
+        { id: "star", emoji: "⭐", name: "Bintang" },
+        { id: "frog", emoji: "🐸", name: "Katak" },
+        { id: "fish", emoji: "🐟", name: "Ikan" },
+        { id: "balloon", emoji: "🎈", name: "Balon" }
+      ];
+
+      const DIRS = {
+        U: { dr: -1, dc: 0, icon: "⬆️" },
+        D: { dr: 1, dc: 0, icon: "⬇️" },
+        L: { dr: 0, dc: -1, icon: "⬅️" },
+        R: { dr: 0, dc: 1, icon: "➡️" }
+      };
+
+      const COLOR_POOL = [
+        { code: 1, hex: "#ef4444", name: "Merah" },
+        { code: 2, hex: "#facc15", name: "Kuning" },
+        { code: 3, hex: "#22c55e", name: "Hijau" },
+        { code: 4, hex: "#3b82f6", name: "Biru" }
+      ];
+
+      const SHAPE_TEMPLATES = [
+        {
+          name: "Hati",
+          emoji: "❤️",
+          grid: [
+            [0, 1, 1, 1, 1, 0],
+            [1, 1, 2, 2, 1, 1],
+            [1, 2, 2, 2, 2, 1],
+            [0, 1, 2, 2, 1, 0],
+            [0, 0, 1, 1, 0, 0],
+            [0, 0, 0, 0, 0, 0]
+          ]
+        },
+        {
+          name: "Rumah",
+          emoji: "🏠",
+          grid: [
+            [0, 0, 1, 1, 0, 0],
+            [0, 1, 1, 1, 1, 0],
+            [1, 1, 1, 1, 1, 1],
+            [0, 2, 2, 2, 2, 0],
+            [0, 2, 3, 2, 2, 0],
+            [0, 2, 3, 2, 2, 0]
+          ]
+        },
+        {
+          name: "Jamur",
+          emoji: "🍄",
+          grid: [
+            [0, 1, 1, 1, 1, 0],
+            [1, 1, 2, 1, 2, 1],
+            [1, 1, 1, 1, 1, 1],
+            [0, 0, 3, 3, 0, 0],
+            [0, 0, 3, 3, 0, 0],
+            [0, 0, 0, 0, 0, 0]
+          ]
+        },
+        {
+          name: "Bintang",
+          emoji: "⭐",
+          grid: [
+            [0, 0, 1, 1, 0, 0],
+            [1, 1, 1, 1, 1, 1],
+            [0, 1, 2, 2, 1, 0],
+            [0, 1, 1, 1, 1, 0],
+            [1, 1, 0, 0, 1, 1],
+            [0, 0, 0, 0, 0, 0]
+          ]
+        }
+      ];
+
+      const PHRASES = {
+        menu: ["Halo! Yuk pilih permainan seru!", "Hai teman kecil! Mau main apa hari ini?"],
+        win: ["Yeay! Hebat sekali!", "Wih, pintar banget! Ayo lanjut!", "Hore! Kamu berhasil!"],
+        levelup: ["Keren banget! Sekarang naik ke level {lv}!", "Hebat! Level {lv} menantimu!"],
+        retryCount: ["Hampir pas! Yuk hitung pelan-pelan lagi!", "Coba hitung sekali lagi ya, pasti bisa!"],
+        retryBunny: ["Ups, kelincinya belum ketemu wortel. Yuk susun panah lagi!", "Hampir sampai! Coba atur ulang jalannya ya!"],
+        retryColor: ["Kotak itu belum pas warnanya. Coba pilih warna yang sama ya!", "Yuk cek angkanya lagi!"]
+      };
+
+      function pickPhrase(list) {
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.progress) {
+            for (const key of ["count", "bunny", "color"]) {
+              if (parsed.progress[key]) {
+                state.progress[key].level = Math.max(1, Number(parsed.progress[key].level) || 1);
+                state.progress[key].stars = Math.min(2, Math.max(0, Number(parsed.progress[key].stars) || 0));
+              }
+            }
+          }
+          if (parsed && typeof parsed.soundOn === "boolean") state.soundOn = parsed.soundOn;
+        } catch (_) {}
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            progress: state.progress,
+            soundOn: state.soundOn
+          }));
+        } catch (_) {}
+      }
+
+      async function speak(text, mood = "play", force = false) {
+        state.lastInstruction = text;
+        state.lastMood = mood;
+        if (!state.soundOn || !text) return;
+
+        // Lebih tenang & ramah untuk anak
+const profile = mood === "cheer"
+  ? { rate: 0.84, pitch: 1.18 }
+  : mood === "gentle"
+  ? { rate: 0.78, pitch: 1.08 }
+  : { rate: 0.82, pitch: 1.14 };
+
+        const capTts = window.Capacitor &&
+          window.Capacitor.Plugins &&
+          window.Capacitor.Plugins.TextToSpeech;
+
+        if (capTts && typeof capTts.speak === "function") {
+          try {
+            if (typeof capTts.stop === "function") await capTts.stop().catch(() => {});
+            await capTts.speak({ text, lang: "id-ID", rate: profile.rate, pitch: profile.pitch, volume: 1.0 });
+            return;
+          } catch (_) {}
+        }
+
+        if (!force && !hasUserInteracted) return;
+
+        if ("speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = "id-ID";
+            utter.rate = profile.rate;
+            utter.pitch = profile.pitch;
+            const voices = window.speechSynthesis.getVoices();
+            const idVoice = voices.find((v) => /id(-|_)?ID/i.test(v.lang));
+            if (idVoice) utter.voice = idVoice;
+            window.speechSynthesis.speak(utter);
+          } catch (_) {}
+        }
+      }
+
+      function playTone(type) {
+        if (!state.soundOn) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!audioCtx) audioCtx = new AudioCtx();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          const now = audioCtx.currentTime;
+
+          const note = (freq, start, dur, wave = "sine", vol = 0.14) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = wave;
+            osc.frequency.setValueAtTime(freq, now + start);
+            gain.gain.setValueAtTime(vol, now + start);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + start);
+            osc.stop(now + start + dur + 0.02);
+          };
+
+          if (type === "pop") note(587.33, 0, 0.08, "sine", 0.11);
+          else if (type === "step") note(659.25, 0, 0.07, "triangle", 0.1);
+          else if (type === "ok") {
+            note(523.25, 0, 0.12, "triangle", 0.15);
+            note(659.25, 0.09, 0.12, "triangle", 0.15);
+            note(783.99, 0.18, 0.14, "triangle", 0.16);
+            note(1046.5, 0.27, 0.26, "sine", 0.16);
+          } else if (type === "levelup") {
+            [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => note(f, i * 0.08, 0.22, "triangle", 0.15));
+          } else {
+            note(330, 0, 0.12, "sine", 0.12);
+            note(261.63, 0.11, 0.18, "sine", 0.11);
+          }
+        } catch (_) {}
+      }
+
+      const els = {
+        btnHome: document.getElementById("btnHome"),
+        btnSound: document.getElementById("btnSound"),
+        btnRepeat: document.getElementById("btnRepeat"),
+        levelBadge: document.getElementById("levelBadge"),
+        starsBar: document.getElementById("starsBar"),
+        screenMenu: document.getElementById("screenMenu"),
+        screenCount: document.getElementById("screenCount"),
+        screenBunny: document.getElementById("screenBunny"),
+        screenColor: document.getElementById("screenColor"),
+        targetEmoji: document.getElementById("targetEmoji"),
+        targetName: document.getElementById("targetName"),
+        countField: document.getElementById("countField"),
+        answerRow: document.getElementById("answerRow"),
+        bunnyGrid: document.getElementById("bunnyGrid"),
+        queueStrip: document.getElementById("queueStrip"),
+        btnUndo: document.getElementById("btnUndo"),
+        btnClear: document.getElementById("btnClear"),
+        btnGo: document.getElementById("btnGo"),
+        colorShapeEmoji: document.getElementById("colorShapeEmoji"),
+        colorShapeName: document.getElementById("colorShapeName"),
+        colorGrid: document.getElementById("colorGrid"),
+        paletteRow: document.getElementById("paletteRow"),
+        celebrateOverlay: document.getElementById("celebrateOverlay"),
+        modalEmoji: document.getElementById("modalEmoji"),
+        modalTitle: document.getElementById("modalTitle"),
+        btnNext: document.getElementById("btnNext")
+      };
+
+      function updateTopbar() {
+        const key = state.screen === "bunny" ? "bunny" : state.screen === "color" ? "color" : "count";
+        const prog = state.progress[key];
+        els.levelBadge.textContent = "Lv " + prog.level;
+        const filled = "★".repeat(prog.stars);
+        const empty = "☆".repeat(Math.max(0, 3 - prog.stars));
+        els.starsBar.textContent = (filled + empty).split("").join(" ");
+        els.btnHome.style.display = state.screen === "menu" ? "none" : "inline-flex";
+        els.btnSound.textContent = state.soundOn ? "🔊" : "🔇";
+      }
+
+      function showScreen(name) {
+        state.locked = false;
+        state.runningSteps = [];
+        state.bumpCell = null;
+        state.screen = name;
+
+        els.screenMenu.classList.toggle("active", name === "menu");
+        els.screenCount.classList.toggle("active", name === "count");
+        els.screenBunny.classList.toggle("active", name === "bunny");
+        els.screenColor.classList.toggle("active", name === "color");
+        updateTopbar();
+
+        if (name === "menu") speak(pickPhrase(PHRASES.menu), "cheer");
+        else if (name === "count") generateCountQuestion();
+        else if (name === "bunny") generateBunnyLevel();
+        else if (name === "color") generateColorLevel();
+      }
+
+      function rewardProgress(gameKey) {
+        const prog = state.progress[gameKey];
+        prog.stars += 1;
+        let leveledUp = false;
+        if (prog.stars >= 3) {
+          prog.level += 1;
+          prog.stars = 0;
+          leveledUp = true;
+        }
+        saveProgress();
+        updateTopbar();
+
+        if (leveledUp) {
+          playTone("levelup");
+          els.modalEmoji.textContent = "🏆";
+          els.modalTitle.textContent = "Naik Level " + prog.level + "!";
+          els.celebrateOverlay.classList.add("active");
+          speak(pickPhrase(PHRASES.levelup).replace("{lv}", String(prog.level)), "cheer");
+        } else {
+          playTone("ok");
+          els.modalEmoji.textContent = "🌟";
+          els.modalTitle.textContent = "Hebat!";
+          els.celebrateOverlay.classList.add("active");
+          speak(pickPhrase(PHRASES.win), "cheer");
+        }
+      }
+
+      function pickNonOverlappingPositions(count, minDistPct) {
+        const pts = [];
+        let attempts = 0;
+        while (pts.length < count && attempts < 400) {
+          attempts++;
+          const x = randInt(16, 84);
+          const y = randInt(20, 80);
+          if (pts.every((p) => Math.hypot(p.x - x, p.y - y) >= minDistPct)) pts.push({ x, y });
+        }
+        const fallback = [
+          { x: 25, y: 30 }, { x: 75, y: 30 },
+          { x: 50, y: 52 }, { x: 25, y: 74 }, { x: 75, y: 74 }
+        ];
+        return pts.length >= count ? pts : fallback.slice(0, count);
+      }
+
+      function generateCountQuestion() {
+        state.locked = false;
+        const level = state.progress.count.level;
+        const maxCount = level === 1 ? 3 : level === 2 ? 4 : 5;
+        const targetCount = randInt(1, maxCount);
+
+        const targetObj = OBJECTS[randInt(0, OBJECTS.length - 1)];
+        const decoyCount = level >= 3 ? randInt(1, 2) : 0;
+        const decoyPool = OBJECTS.filter((o) => o.id !== targetObj.id);
+        const decoyObj = decoyPool[randInt(0, decoyPool.length - 1)];
+
+        const positions = pickNonOverlappingPositions(targetCount + decoyCount, 23);
+        const items = [];
+        for (let i = 0; i < targetCount; i++) items.push({ emoji: targetObj.emoji, x: positions[i].x, y: positions[i].y });
+        for (let i = 0; i < decoyCount; i++) {
+          const pos = positions[targetCount + i];
+          items.push({ emoji: decoyObj.emoji, x: pos.x, y: pos.y });
+        }
+
+        state.currentQuestion = { targetObj, targetCount, items };
+        els.targetEmoji.textContent = targetObj.emoji;
+        els.targetName.textContent = targetObj.name;
+
+        els.countField.innerHTML = "";
+        for (const it of items) {
+          const div = document.createElement("div");
+          div.className = "item";
+          div.textContent = it.emoji;
+          div.style.left = it.x + "%";
+          div.style.top = it.y + "%";
+          if (level === 1) div.style.fontSize = "66px";
+          els.countField.appendChild(div);
+        }
+
+        els.answerRow.innerHTML = "";
+        for (let n = 1; n <= 5; n++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "num-btn";
+          btn.textContent = String(n);
+          btn.addEventListener("click", () => handleCountAnswer(n, btn));
+          els.answerRow.appendChild(btn);
+        }
+
+        speak("Ada berapa " + targetObj.name + "? Yuk dihitung!", "play");
+      }
+
+      function handleCountAnswer(chosen, btn) {
+        if (state.locked || !state.currentQuestion) return;
+        if (chosen === state.currentQuestion.targetCount) {
+          state.locked = true;
+          btn.classList.add("correct");
+          rewardProgress("count");
+        } else {
+          btn.classList.remove("wrong");
+          void btn.offsetWidth;
+          btn.classList.add("wrong");
+          playTone("retry");
+          speak(pickPhrase(PHRASES.retryCount), "gentle");
+        }
+      }
+
+      function hasPathBFS(size, start, goal, obstacles) {
+        const obsSet = new Set(obstacles.map((o) => o.r + "," + o.c));
+        const queue = [start];
+        const visited = new Set([start.r + "," + start.c]);
+        while (queue.length > 0) {
+          const cur = queue.shift();
+          if (cur.r === goal.r && cur.c === goal.c) return true;
+          for (const k of Object.keys(DIRS)) {
+            const nr = cur.r + DIRS[k].dr;
+            const nc = cur.c + DIRS[k].dc;
+            const key = nr + "," + nc;
+            if (nr >= 0 && nr < size && nc >= 0 && nc < size && !visited.has(key) && !obsSet.has(key)) {
+              visited.add(key);
+              queue.push({ r: nr, c: nc });
+            }
+          }
+        }
+        return false;
+      }
+
+      function computePreviewPath() {
+        const lv = state.bunnyLevel;
+        const map = new Map();
+        if (!lv || state.bunnyQueue.length === 0) return { map, blockedKey: null };
+
+        let curR = lv.start.r;
+        let curC = lv.start.c;
+        let blockedKey = null;
+
+        for (const dirKey of state.bunnyQueue) {
+          const d = DIRS[dirKey];
+          const nr = curR + d.dr;
+          const nc = curC + d.dc;
+          const outOfBounds = nr < 0 || nr >= lv.size || nc < 0 || nc >= lv.size;
+          const hitObstacle = lv.obstacles.some((o) => o.r === nr && o.c === nc);
+
+          if (outOfBounds || hitObstacle) {
+            blockedKey = curR + "," + curC;
+            break;
+          }
+          curR = nr;
+          curC = nc;
+          map.set(curR + "," + curC, d.icon);
+          if (curR === lv.goal.r && curC === lv.goal.c) break;
+        }
+        return { map, blockedKey };
+      }
+
+      function generateBunnyLevel() {
+        state.locked = false;
+        state.bunnyQueue = [];
+        state.runningSteps = [];
+        state.bumpCell = null;
+
+        const level = state.progress.bunny.level;
+        const size = level === 1 ? 3 : (level === 2 ? (Math.random() < 0.5 ? 3 : 4) : 4);
+        const obstacleCount = level === 1 ? 0 : level === 2 ? 1 : randInt(2, 3);
+
+        const start = { r: randInt(0, size - 1), c: 0 };
+        const goal = { r: randInt(0, size - 1), c: size - 1 };
+
+        const guaranteedPath = new Set([start.r + "," + start.c, goal.r + "," + goal.c]);
+        let walker = { ...start };
+        let guard = 0;
+        while ((walker.r !== goal.r || walker.c !== goal.c) && guard < 40) {
+          guard++;
+          const options = [];
+          if (walker.c < goal.c) options.push({ r: walker.r, c: walker.c + 1 });
+          if (walker.r < goal.r) options.push({ r: walker.r + 1, c: walker.c });
+          if (walker.r > goal.r) options.push({ r: walker.r - 1, c: walker.c });
+          walker = options[randInt(0, options.length - 1)];
+          guaranteedPath.add(walker.r + "," + walker.c);
+        }
+
+        const obstacles = [];
+        const obsEmojis = ["🪨", "🌿"];
+        let tries = 0;
+        while (obstacles.length < obstacleCount && tries < 200) {
+          tries++;
+          const r = randInt(0, size - 1);
+          const c = randInt(0, size - 1);
+          const key = r + "," + c;
+          if (guaranteedPath.has(key)) continue;
+          if (obstacles.some((o) => o.r === r && o.c === c)) continue;
+          const candidate = [...obstacles, { r, c, emoji: obsEmojis[obstacles.length % obsEmojis.length] }];
+          if (hasPathBFS(size, start, goal, candidate)) obstacles.push(candidate[candidate.length - 1]);
+        }
+
+        state.bunnyLevel = { size, start, goal, bunnyPos: { ...start }, obstacles };
+        renderBunnyBoard();
+        renderBunnyQueue();
+        speak("Bantu kelinci sampai ke wortel ya! Tekan Jalan kalau sudah siap.", "play");
+      }
+
+      function renderBunnyBoard() {
+        const lv = state.bunnyLevel;
+        if (!lv) return;
+        const preview = !state.locked ? computePreviewPath() : { map: new Map(), blockedKey: null };
+
+        els.bunnyGrid.style.gridTemplateColumns = "repeat(" + lv.size + ", 1fr)";
+        els.bunnyGrid.innerHTML = "";
+
+        for (let r = 0; r < lv.size; r++) {
+          for (let c = 0; c < lv.size; c++) {
+            const key = r + "," + c;
+            const cell = document.createElement("div");
+            cell.className = "bunny-cell";
+            const obs = lv.obstacles.find((o) => o.r === r && o.c === c);
+            const isGoal = lv.goal.r === r && lv.goal.c === c;
+            const isBunny = lv.bunnyPos.r === r && lv.bunnyPos.c === c;
+
+            if (obs) cell.classList.add("obstacle");
+            if (isGoal) cell.classList.add("finish");
+            if (!state.locked && preview.map.has(key)) cell.classList.add("preview-step");
+            if (!state.locked && preview.blockedKey === key) cell.classList.add("preview-blocked");
+            if (state.runningSteps.some((s) => s.r === r && s.c === c)) cell.classList.add("active-step");
+            if (state.bumpCell && state.bumpCell.r === r && state.bumpCell.c === c) cell.classList.add("bump");
+
+            if (isBunny) {
+              cell.textContent = "🐰";
+            } else if (obs) {
+              cell.textContent = obs.emoji;
+            } else if (isGoal) {
+              cell.textContent = "🥕";
+            } else if (!state.locked && preview.map.has(key)) {
+              const marker = document.createElement("span");
+              marker.className = "preview-arrow";
+              marker.textContent = preview.map.get(key);
+              cell.appendChild(marker);
+            }
+
+            els.bunnyGrid.appendChild(cell);
+          }
+        }
+      }
+
+      function renderBunnyQueue(activeIdx = -1) {
+        els.queueStrip.innerHTML = "";
+        if (state.bunnyQueue.length === 0) {
+          const hint = document.createElement("span");
+          hint.textContent = "⬇️ ⬅️ ➡️ ⬆️";
+          hint.style.opacity = "0.45";
+          hint.style.fontSize = "24px";
+          hint.style.paddingLeft = "8px";
+          els.queueStrip.appendChild(hint);
+          return;
+        }
+
+        state.bunnyQueue.forEach((dirKey, idx) => {
+          const chip = document.createElement("div");
+          chip.className = "queue-chip" + (idx === activeIdx ? " running" : "");
+          chip.textContent = DIRS[dirKey].icon;
+          els.queueStrip.appendChild(chip);
+        });
+      }
+
+      function sleep(ms) {
+        return new Promise((res) => setTimeout(res, ms));
+      }
+
+      async function runBunny() {
+        const lv = state.bunnyLevel;
+        if (!lv || state.locked) return;
+        if (state.bunnyQueue.length === 0) {
+          playTone("retry");
+          speak("Tekan panah dulu ya untuk menyusun jalan!", "gentle");
+          return;
+        }
+
+        state.locked = true;
+        state.runningSteps = [];
+        state.bumpCell = null;
+        lv.bunnyPos = { ...lv.start };
+        renderBunnyBoard();
+
+        let reached = false;
+        for (let i = 0; i < state.bunnyQueue.length; i++) {
+          renderBunnyQueue(i);
+          const d = DIRS[state.bunnyQueue[i]];
+          const nr = lv.bunnyPos.r + d.dr;
+          const nc = lv.bunnyPos.c + d.dc;
+
+          const outOfBounds = nr < 0 || nr >= lv.size || nc < 0 || nc >= lv.size;
+          const hitObstacle = lv.obstacles.some((o) => o.r === nr && o.c === nc);
+
+          if (outOfBounds || hitObstacle) {
+            state.bumpCell = { r: lv.bunnyPos.r, c: lv.bunnyPos.c };
+            playTone("retry");
+            renderBunnyBoard();
+            await sleep(420);
+            break;
+          }
+
+          lv.bunnyPos = { r: nr, c: nc };
+          state.runningSteps.push({ r: nr, c: nc });
+          playTone("step");
+          renderBunnyBoard();
+
+          if (nr === lv.goal.r && nc === lv.goal.c) {
+            reached = true;
+            await sleep(320);
+            break;
+          }
+          await sleep(360);
+        }
+
+        renderBunnyQueue(-1);
+
+        if (reached) {
+          rewardProgress("bunny");
+        } else {
+          lv.bunnyPos = { ...lv.start };
+          state.runningSteps = [];
+          state.bumpCell = null;
+          state.locked = false;
+          renderBunnyBoard();
+          speak(pickPhrase(PHRASES.retryBunny), "gentle");
+        }
+      }
+
+      function generateColorLevel() {
+        state.locked = false;
+        const level = state.progress.color.level;
+        const size = level === 1 ? 4 : level === 2 ? 5 : 6;
+        const colorCount = level === 1 ? 3 : 4;
+
+        const tpl = SHAPE_TEMPLATES[randInt(0, SHAPE_TEMPLATES.length - 1)];
+        const palette = COLOR_POOL.slice(0, colorCount).sort(() => Math.random() - 0.5)
+          .map((c, idx) => ({ ...c, code: idx + 1 }));
+
+        const targetGrid = [];
+        const filledGrid = [];
+        let totalFillable = 0;
+
+        for (let r = 0; r < size; r++) {
+          const rowT = [];
+          const rowF = [];
+          for (let c = 0; c < size; c++) {
+            const baseVal = tpl.grid[r][c];
+            if (baseVal === 0) {
+              rowT.push(0);
+              rowF.push(true);
+            } else {
+              const code = ((baseVal - 1) % colorCount) + 1;
+              rowT.push(code);
+              rowF.push(false);
+              totalFillable++;
+            }
+          }
+          targetGrid.push(rowT);
+          filledGrid.push(rowF);
+        }
+
+        state.colorLevel = {
+          size,
+          tpl,
+          palette,
+          targetGrid,
+          filledGrid,
+          totalFillable,
+          filledCount: 0
+        };
+        state.selectedColorCode = palette[0].code;
+
+        els.colorShapeEmoji.textContent = tpl.emoji;
+        els.colorShapeName.textContent = tpl.name;
+
+        renderColorPalette();
+        renderColorGrid();
+        speak("Warnai gambar " + tpl.name + " sesuai angkanya ya!", "play");
+      }
+
+      function renderColorPalette() {
+        const lv = state.colorLevel;
+        if (!lv) return;
+        els.paletteRow.innerHTML = "";
+
+        for (const p of lv.palette) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "swatch-btn" + (p.code === state.selectedColorCode ? " active" : "");
+          btn.style.background = p.hex;
+          btn.textContent = String(p.code);
+          btn.setAttribute("aria-label", "Warna " + p.name + " angka " + p.code);
+          btn.addEventListener("click", () => {
+            playTone("pop");
+            state.selectedColorCode = p.code;
+            renderColorPalette();
+            speak("Warna " + p.name, "play");
+          });
+          els.paletteRow.appendChild(btn);
+        }
+      }
+
+      function renderColorGrid() {
+        const lv = state.colorLevel;
+        if (!lv) return;
+        els.colorGrid.style.gridTemplateColumns = "repeat(" + lv.size + ", 1fr)";
+        els.colorGrid.innerHTML = "";
+
+        for (let r = 0; r < lv.size; r++) {
+          for (let c = 0; c < lv.size; c++) {
+            const code = lv.targetGrid[r][c];
+            const isFilled = lv.filledGrid[r][c];
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "color-cell";
+
+            if (code === 0) {
+              btn.classList.add("filled");
+              btn.style.background = "#e2e8f0";
+              btn.disabled = true;
+            } else if (isFilled) {
+              const pal = lv.palette.find((p) => p.code === code);
+              btn.classList.add("filled");
+              btn.style.background = pal ? pal.hex : "#cbd5e1";
+            } else {
+              btn.textContent = String(code);
+              btn.addEventListener("click", () => handleColorCell(r, c, code, btn));
+            }
+
+            els.colorGrid.appendChild(btn);
+          }
+        }
+      }
+
+      function handleColorCell(r, c, expectedCode, btn) {
+        const lv = state.colorLevel;
+        if (!lv || state.locked || lv.filledGrid[r][c]) return;
+
+        if (state.selectedColorCode === expectedCode) {
+          lv.filledGrid[r][c] = true;
+          lv.filledCount += 1;
+          const pal = lv.palette.find((p) => p.code === expectedCode);
+          btn.classList.add("filled");
+          btn.style.background = pal ? pal.hex : "#22c55e";
+          playTone("step");
+
+          if (lv.filledCount >= lv.totalFillable) {
+            state.locked = true;
+            rewardProgress("color");
+          }
+        } else {
+          btn.classList.remove("wrong");
+          void btn.offsetWidth;
+          btn.classList.add("wrong");
+          playTone("retry");
+          speak(pickPhrase(PHRASES.retryColor), "gentle");
+        }
+      }
+
+      document.addEventListener("pointerdown", () => {
+        hasUserInteracted = true;
+      }, { once: true });
+
+      document.addEventListener("click", (e) => {
+        hasUserInteracted = true;
+        const card = e.target.closest(".menu-card");
+        if (card) {
+          playTone("pop");
+          showScreen(card.dataset.game);
+          return;
+        }
+        const arrow = e.target.closest(".arrow-btn");
+        if (arrow && !state.locked && state.bunnyQueue.length < 16) {
+          playTone("pop");
+          state.bunnyQueue.push(arrow.dataset.dir);
+          renderBunnyQueue();
+          renderBunnyBoard();
+        }
+      });
+
+      els.btnUndo.addEventListener("click", () => {
+        if (state.locked) return;
+        playTone("pop");
+        state.bunnyQueue.pop();
+        renderBunnyQueue();
+        renderBunnyBoard();
+      });
+
+      els.btnClear.addEventListener("click", () => {
+        if (state.locked) return;
+        playTone("pop");
+        state.bunnyQueue = [];
+        renderBunnyQueue();
+        renderBunnyBoard();
+      });
+
+      els.btnGo.addEventListener("click", runBunny);
+
+      els.btnHome.addEventListener("click", () => {
+        playTone("pop");
+        els.celebrateOverlay.classList.remove("active");
+        showScreen("menu");
+      });
+
+      els.btnSound.addEventListener("click", () => {
+        hasUserInteracted = true;
+        state.soundOn = !state.soundOn;
+        saveProgress();
+        updateTopbar();
+        if (state.soundOn) speak(state.lastInstruction, state.lastMood, true);
+      });
+
+      els.btnRepeat.addEventListener("click", () => {
+        hasUserInteracted = true;
+        speak(state.lastInstruction, state.lastMood, true);
+      });
+
+      els.btnNext.addEventListener("click", () => {
+        playTone("pop");
+        els.celebrateOverlay.classList.remove("active");
+        if (state.screen === "count") generateCountQuestion();
+        else if (state.screen === "bunny") {
+          state.bunnyQueue = [];
+          renderBunnyQueue();
+          generateBunnyLevel();
+        } else if (state.screen === "color") generateColorLevel();
+      });
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+
+      loadProgress();
+      updateTopbar();
+    })();
+  </script>
+</body>
+</html>
