@@ -866,6 +866,23 @@
       font-weight: 700;
       word-break: break-word;
     }
+
+    .bunny-grid { grid-auto-rows: 1fr; }
+    @media (max-height: 600px) {
+      .target-banner { min-height: 48px; }
+      .bunny-board-wrap, .coord-wrap { min-height: 0; padding: 6px; }
+      .bunny-grid { max-width: 260px; }
+      .coord-table { max-width: 250px; }
+      .coord-step-hint { display: none; }
+      .coord-btn { height: 46px; }
+    }
+    @media (max-height: 660px) {
+      .cipher-board { padding: 6px; gap: 6px; }
+      .cipher-slots { gap: 6px; }
+      .cipher-box { width: 44px; height: 44px; }
+      .cipher-sym { font-size: 26px; }
+      .letter-btn { height: 54px; min-width: 52px; }
+    }
   </style>
 </head>
 <body>
@@ -1024,6 +1041,8 @@
       let bgmStep = 0;
       let bgmDucking = false;
       let hasUserInteracted = false;
+      let runId = 0;
+      let coordTimer = null;
 
       const state = {
         screen: "menu",
@@ -1273,8 +1292,6 @@
 
       // TTS dengan nada ramah & tempo santai ("Halo teman Aubrey")
       async function speak(text, mood = "play", force = false) {
-        state.lastInstruction = text;
-        state.lastMood = mood;
         if (!state.soundOn || !text) return;
 
         const profile = mood === "cheer"
@@ -1319,6 +1336,12 @@
             bgmDucking = false;
           }
         }
+      }
+
+      function ask(text, mood = "play") {
+        state.lastInstruction = text;
+        state.lastMood = mood;
+        speak(text, mood);
       }
 
       function playTone(type) {
@@ -1419,6 +1442,8 @@
       }
 
       function showScreen(name) {
+        runId++;
+        clearTimeout(coordTimer);
         state.locked = false;
         state.runningSteps = [];
         state.bumpCell = null;
@@ -1433,7 +1458,7 @@
         els.screenCoord.classList.toggle("active", name === "coord");
         updateTopbar();
 
-        if (name === "menu") speak(pickPhrase(PHRASES.menu), "cheer");
+        if (name === "menu") ask(pickPhrase(PHRASES.menu), "cheer");
         else if (name === "count") generateCountQuestion();
         else if (name === "bunny") generateBunnyLevel();
         else if (name === "color") generateColorLevel();
@@ -1442,7 +1467,7 @@
         else if (name === "coord") generateCoordQuestion();
       }
 
-      function rewardProgress(gameKey) {
+      function rewardProgress(gameKey, prefix = "") {
         const prog = state.progress[gameKey];
         prog.stars += 1;
         let leveledUp = false;
@@ -1459,13 +1484,13 @@
           els.modalEmoji.textContent = "🏆";
           els.modalTitle.textContent = "Naik Level " + prog.level + "!";
           els.celebrateOverlay.classList.add("active");
-          speak(pickPhrase(PHRASES.levelup).replace("{lv}", String(prog.level)), "cheer");
+          speak(prefix + pickPhrase(PHRASES.levelup).replace("{lv}", String(prog.level)), "cheer");
         } else {
           playTone("ok");
           els.modalEmoji.textContent = "🌟";
           els.modalTitle.textContent = "Hebat!";
           els.celebrateOverlay.classList.add("active");
-          speak(pickPhrase(PHRASES.win), "cheer");
+          speak(prefix + pickPhrase(PHRASES.win), "cheer");
         }
       }
 
@@ -1530,7 +1555,7 @@
           els.answerRow.appendChild(btn);
         }
 
-        speak("Ada berapa " + targetObj.name + " di dalam kotak? Yuk dihitung!", "play");
+        ask("Ada berapa " + targetObj.name + " di dalam kotak? Yuk dihitung!", "play");
       }
 
       function handleCountAnswer(chosen, btn) {
@@ -1640,7 +1665,7 @@
         state.bunnyLevel = { size, start, goal, bunnyPos: { ...start }, obstacles };
         renderBunnyBoard();
         renderBunnyQueue();
-        speak("Bantu kelinci sampai ke wortel ya! Tekan Jalan kalau sudah siap.", "play");
+        ask("Bantu kelinci sampai ke wortel ya! Tekan Jalan kalau sudah siap.", "play");
       }
 
       function renderBunnyBoard() {
@@ -1700,6 +1725,9 @@
           chip.textContent = DIRS[dirKey].icon;
           els.queueStrip.appendChild(chip);
         });
+        const i = activeIdx >= 0 ? activeIdx : state.bunnyQueue.length - 1;
+        const el = els.queueStrip.children[i];
+        els.queueStrip.scrollLeft = el.offsetLeft - els.queueStrip.offsetLeft - els.queueStrip.clientWidth + el.offsetWidth + 16;
       }
 
       function sleep(ms) {
@@ -1715,6 +1743,7 @@
           return;
         }
 
+        const id = ++runId;
         state.locked = true;
         state.runningSteps = [];
         state.bumpCell = null;
@@ -1736,6 +1765,7 @@
             playTone("retry");
             renderBunnyBoard();
             await sleep(420);
+            if (id !== runId) return;
             break;
           }
 
@@ -1747,9 +1777,11 @@
           if (nr === lv.goal.r && nc === lv.goal.c) {
             reached = true;
             await sleep(320);
+            if (id !== runId) return;
             break;
           }
           await sleep(360);
+            if (id !== runId) return;
         }
 
         renderBunnyQueue(-1);
@@ -1770,8 +1802,8 @@
       function generateColorLevel() {
         state.locked = false;
         const level = state.progress.color.level;
-        const size = level === 1 ? 4 : level === 2 ? 5 : 6;
-        const colorCount = level === 1 ? 3 : 4;
+        const size = 6;
+        const colorCount = level === 1 ? 2 : 3;
 
         const tpl = SHAPE_TEMPLATES[randInt(0, SHAPE_TEMPLATES.length - 1)];
         const palette = COLOR_POOL.slice(0, colorCount).sort(() => Math.random() - 0.5)
@@ -1806,7 +1838,7 @@
         els.colorShapeName.textContent = tpl.name;
         renderColorPalette();
         renderColorGrid();
-        speak("Warnai gambar " + tpl.name + " sesuai angkanya ya!", "play");
+        ask("Warnai gambar " + tpl.name + " sesuai angkanya ya!", "play");
       }
 
       function renderColorPalette() {
@@ -1937,7 +1969,7 @@
           els.patternChoices.appendChild(btn);
         });
 
-        speak("Lihat urutannya ya. " + els.patternPrompt.textContent, "play");
+        ask("Lihat urutannya ya. " + els.patternPrompt.textContent, "play");
       }
 
       /* ================= 5. SANDI RAHASIA ================= */
@@ -1977,7 +2009,7 @@
           els.cipherLetters.appendChild(btn);
         });
 
-        speak("Pecahkan kode rahasia! Lihat simbolnya lalu pilih huruf yang sama.", "play");
+        ask("Pecahkan kode rahasia! Lihat simbolnya lalu pilih huruf yang sama.", "play");
       }
 
       function renderCipherSlots(wrongIdx = -1) {
@@ -2016,8 +2048,7 @@
           renderCipherSlots();
           if (state.cipherIndex >= q.word.length) {
             state.locked = true;
-            speak("Keren! Katanya adalah " + q.word.toLowerCase(), "cheer");
-            rewardProgress("cipher");
+            rewardProgress("cipher", "Katanya " + q.word.toLowerCase() + ". ");
           }
         } else {
           playTone("retry");
@@ -2042,7 +2073,7 @@
         renderCoordBoard();
         renderCoordButtons();
 
-        speak("Ayo cari buah " + target.name + "! Pilih hurufnya dulu di atas, lalu angkanya di samping ya.", "play");
+        ask("Ayo cari buah " + target.name + "! Pilih hurufnya dulu di atas, lalu angkanya di samping ya.", "play");
       }
 
       function updateCoordLabel() {
@@ -2142,8 +2173,9 @@
         } else {
           playTone("retry");
           speak(pickPhrase(PHRASES.retryCoord), "gentle");
-          setTimeout(() => {
-            if (state.locked) return;
+          state.locked = true;
+          coordTimer = setTimeout(() => {
+            state.locked = false;
             state.coordPickCol = null;
             state.coordPickRow = null;
             updateCoordLabel();
@@ -2164,6 +2196,7 @@
         const card = e.target.closest(".menu-card");
         if (card) {
           playTone("pop");
+          history.pushState({ game: true }, "");
           showScreen(card.dataset.game);
           return;
         }
@@ -2194,18 +2227,19 @@
 
       els.btnGo.addEventListener("click", runBunny);
 
-      if (els.btnMenuBottom) {
-        els.btnMenuBottom.addEventListener("click", () => {
-          playTone("pop");
-          els.celebrateOverlay.classList.remove("active");
-          showScreen("menu");
-        });
-      }
-
-      els.btnHome.addEventListener("click", () => {
-        playTone("pop");
+      function goMenu() {
         els.celebrateOverlay.classList.remove("active");
         showScreen("menu");
+      }
+      function onHome() {
+        playTone("pop");
+        goMenu();
+        if (history.state && history.state.game) history.back();
+      }
+      els.btnHome.addEventListener("click", onHome);
+      els.btnMenuBottom.addEventListener("click", onHome);
+      window.addEventListener("popstate", () => {
+        if (state.screen !== "menu") goMenu();
       });
 
       els.btnSound.addEventListener("click", () => {

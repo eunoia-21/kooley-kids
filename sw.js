@@ -1,13 +1,12 @@
-const CACHE_NAME = "aktivitas-anak-v3";
-const ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json"
-];
+const PREFIX = "kooley-";
+const CACHE_NAME = PREFIX + "v3";
+const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((c) =>
+      c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))
+    )
   );
   self.skipWaiting();
 });
@@ -17,28 +16,31 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+          .filter((k) => (k.startsWith(PREFIX) || k.startsWith("aktivitas-anak-")) && k !== CACHE_NAME)
+          .map((k) => caches.delete(k))
       )
     )
   );
   self.clients.claim();
 });
 
+// Network-first: update langsung terambil saat online, cache dipakai saat offline
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-
+  const req = event.request;
+  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((res) => {
-          if (!res || res.status !== 200 || res.type !== "basic") return res;
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          return res;
-        })
-        .catch(() => caches.match("./index.html"));
-    })
+    fetch(req, { cache: "no-cache" })
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(req, copy)));
+        }
+        return res;
+      })
+      .catch(async () => {
+        const hit = await caches.match(req);
+        if (hit) return hit;
+        return req.mode === "navigate" ? caches.match("./index.html") : Response.error();
+      })
   );
 });
