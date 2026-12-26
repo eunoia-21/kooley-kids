@@ -823,6 +823,38 @@
       box-shadow: 0 5px 0 #15803d;
     }
 
+    .bottom-nav {
+      display: none;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .bottom-nav.active {
+      display: flex;
+    }
+
+    .btn-menu-wide {
+      width: 100%;
+      height: 52px;
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--primary-dark);
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border);
+    }
+
+    .btn-menu-wide:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
     .debug-banner {
       display: none;
       background: #fef2f2;
@@ -961,6 +993,9 @@
         <div id="coordRows" class="coord-btn-row"></div>
       </div>
     </section>
+    <div id="bottomNav" class="bottom-nav">
+      <button type="button" id="btnMenuBottom" class="btn-menu-wide">🏠 Menu Utama</button>
+    </div>
   </div>
 
   <div id="celebrateOverlay" class="overlay">
@@ -993,7 +1028,7 @@
       const state = {
         screen: "menu",
         soundOn: true,
-        lastInstruction: "Halo teman Aubrey..! Yuk pilih permainan seru di Kooley Kids!",
+        lastInstruction: "Halo teman Aubrey! Yuk pilih permainan seru di Kooley Kids!",
         lastMood: "cheer",
         progress: {
           count: { level: 1, stars: 0 },
@@ -1137,7 +1172,7 @@
       ];
 
       const PHRASES = {
-        menu: ["Halo teman kecil! Yuk pilih permainan seru di Kooley Kids!"],
+        menu: ["Halo teman Aubrey! Yuk pilih permainan seru di Kooley Kids!"],
         win: ["Yeay! Hebat sekali!", "Wih, pintar banget! Ayo lanjut!", "Hore! Kamu berhasil!"],
         levelup: ["Keren banget! Sekarang naik ke level {lv}!", "Hebat! Level {lv} menantimu!"],
         retryCount: ["Hampir pas! Yuk hitung pelan-pelan lagi!", "Coba hitung sekali lagi ya, pasti bisa!"],
@@ -1236,7 +1271,7 @@
         else if (state.soundOn && hasUserInteracted) startBGM();
       });
 
-      // TTS dengan nada ramah & tempo santai ("Halo teman kecil")
+      // TTS dengan nada ramah & tempo santai ("Halo teman Aubrey")
       async function speak(text, mood = "play", force = false) {
         state.lastInstruction = text;
         state.lastMood = mood;
@@ -1364,7 +1399,9 @@
         celebrateOverlay: document.getElementById("celebrateOverlay"),
         modalEmoji: document.getElementById("modalEmoji"),
         modalTitle: document.getElementById("modalTitle"),
-        btnNext: document.getElementById("btnNext")
+        btnNext: document.getElementById("btnNext"),
+        bottomNav: document.getElementById("bottomNav"),
+        btnMenuBottom: document.getElementById("btnMenuBottom")
       };
 
       function updateTopbar() {
@@ -1376,6 +1413,9 @@
         els.starsBar.textContent = (filled + empty).split("").join(" ");
         els.btnHome.style.display = state.screen === "menu" ? "none" : "inline-flex";
         els.btnSound.textContent = state.soundOn ? "🔊" : "🔇";
+        if (els.bottomNav) {
+          els.bottomNav.classList.toggle("active", state.screen !== "menu");
+        }
       }
 
       function showScreen(name) {
@@ -2153,6 +2193,14 @@
       });
 
       els.btnGo.addEventListener("click", runBunny);
+
+      if (els.btnMenuBottom) {
+        els.btnMenuBottom.addEventListener("click", () => {
+          playTone("pop");
+          els.celebrateOverlay.classList.remove("active");
+          showScreen("menu");
+        });
+      }
 
       els.btnHome.addEventListener("click", () => {
         playTone("pop");
