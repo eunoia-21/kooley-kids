@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="./manifest.json" />
-  <title>Aktivitas Anak Ceria</title>
+  <title>Kooley Kids</title>
   <style>
     :root {
       --bg: #f0f9ff;
@@ -19,7 +19,7 @@
       --warn: #f59e0b;
       --text: #0f172a;
       --border: #cbd5e1;
-      --tap: 64px;
+      --tap: 60px;
     }
 
     * {
@@ -47,8 +47,8 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      padding: 12px;
-      gap: 10px;
+      padding: 10px 12px;
+      gap: 8px;
     }
 
     .topbar {
@@ -66,7 +66,7 @@
       border: 2px solid var(--border);
       border-radius: 18px;
       background: var(--card);
-      font-size: 28px;
+      font-size: 26px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -91,98 +91,106 @@
       justify-content: space-between;
       gap: 6px;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 16px;
     }
 
     .stars {
       display: flex;
-      gap: 4px;
-      font-size: 24px;
+      gap: 3px;
+      font-size: 22px;
     }
 
     .screen {
       flex: 1;
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       min-height: 240px;
+      overflow-y: auto;
     }
 
     .screen.active {
       display: flex;
     }
 
+    /* MENU */
     .menu-grid {
       flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-content: center;
+      padding: 4px 0;
     }
 
     .menu-card {
       min-height: 112px;
       border: 3px solid var(--border);
-      border-radius: 26px;
+      border-radius: 22px;
       background: var(--card);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 18px;
-      padding: 16px 20px;
-      font-size: 24px;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 10px;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
-      text-align: left;
-      box-shadow: 0 5px 0 var(--border);
+      text-align: center;
+      color: var(--text);
+      box-shadow: 0 4px 0 var(--border);
     }
 
     .menu-card:active {
       transform: translateY(3px);
-      box-shadow: 0 2px 0 var(--border);
+      box-shadow: 0 1px 0 var(--border);
     }
 
     .menu-emoji {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
       background: #eff6ff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 44px;
+      font-size: 34px;
       flex-shrink: 0;
     }
 
     .target-banner {
       background: var(--card);
       border: 3px solid #93c5fd;
-      border-radius: 22px;
-      padding: 8px 16px;
+      border-radius: 20px;
+      padding: 6px 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      min-height: 68px;
+      gap: 10px;
+      min-height: 58px;
       flex-shrink: 0;
     }
 
     .target-emoji {
-      font-size: 42px;
+      font-size: 34px;
       line-height: 1;
     }
 
     .target-label {
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 900;
       color: var(--primary-dark);
+      text-align: center;
     }
 
+    /* 1. HITUNG BENDA */
     .field {
       flex: 1;
       position: relative;
       background: var(--card);
       border: 3px solid var(--border);
-      border-radius: 26px;
+      border-radius: 24px;
       overflow: hidden;
       min-height: 220px;
     }
@@ -202,13 +210,13 @@
     }
 
     .num-btn {
-      height: 72px;
-      min-width: var(--tap);
+      height: 68px;
+      min-width: 52px;
       border: 3px solid #60a5fa;
-      border-radius: 20px;
+      border-radius: 18px;
       background: var(--card);
       color: var(--primary-dark);
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 4px 0 #93c5fd;
@@ -231,6 +239,7 @@
       color: var(--success);
     }
 
+    /* 2. BANTU KELINCI */
     .bunny-board-wrap {
       flex: 1;
       display: flex;
@@ -238,27 +247,27 @@
       justify-content: center;
       background: #dcfce7;
       border: 3px solid #86efac;
-      border-radius: 26px;
-      padding: 12px;
-      min-height: 220px;
+      border-radius: 24px;
+      padding: 10px;
+      min-height: 210px;
     }
 
     .bunny-grid {
       display: grid;
       gap: 8px;
       width: 100%;
-      max-width: 340px;
+      max-width: 320px;
       aspect-ratio: 1 / 1;
     }
 
     .bunny-cell {
       background: #ffffff;
       border: 3px solid #bbf7d0;
-      border-radius: 18px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(30px, 8vw, 48px);
+      font-size: clamp(28px, 7.5vw, 44px);
       position: relative;
       transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
     }
@@ -307,10 +316,10 @@
     }
 
     .queue-strip {
-      min-height: 68px;
+      min-height: 60px;
       background: var(--card);
       border: 3px solid var(--border);
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 6px 8px;
       display: flex;
       align-items: center;
@@ -320,15 +329,15 @@
     }
 
     .queue-chip {
-      min-width: 52px;
-      height: 52px;
-      border-radius: 14px;
+      min-width: 46px;
+      height: 46px;
+      border-radius: 12px;
       background: #eff6ff;
       border: 2px solid #93c5fd;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 24px;
       flex-shrink: 0;
     }
 
@@ -346,12 +355,11 @@
     }
 
     .arrow-btn {
-      height: 68px;
-      min-width: var(--tap);
+      height: 62px;
       border: 3px solid #60a5fa;
-      border-radius: 18px;
+      border-radius: 16px;
       background: var(--card);
-      font-size: 32px;
+      font-size: 30px;
       cursor: pointer;
       box-shadow: 0 4px 0 #93c5fd;
     }
@@ -363,30 +371,29 @@
 
     .action-row {
       display: grid;
-      grid-template-columns: 68px 68px 1fr;
+      grid-template-columns: 64px 64px 1fr;
       gap: 8px;
       flex-shrink: 0;
     }
 
     .secondary-btn {
-      height: 68px;
-      min-width: var(--tap);
+      height: 62px;
       border: 3px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       background: var(--card);
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 4px 0 var(--border);
     }
 
     .go-btn {
-      height: 68px;
+      height: 62px;
       border: none;
-      border-radius: 20px;
+      border-radius: 18px;
       background: var(--success);
       color: #ffffff;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 4px 0 #15803d;
@@ -396,6 +403,7 @@
       transform: translateY(3px);
     }
 
+    /* 3. WARNA ANGKA */
     .color-board-wrap {
       flex: 1;
       display: flex;
@@ -403,16 +411,16 @@
       justify-content: center;
       background: var(--card);
       border: 3px solid var(--border);
-      border-radius: 26px;
+      border-radius: 24px;
       padding: 12px;
-      min-height: 240px;
+      min-height: 220px;
     }
 
     .color-grid {
       display: grid;
       gap: 6px;
       width: 100%;
-      max-width: 360px;
+      max-width: 340px;
       aspect-ratio: 1 / 1;
     }
 
@@ -443,17 +451,16 @@
 
     .palette-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
       gap: 8px;
       flex-shrink: 0;
     }
 
     .swatch-btn {
-      height: 70px;
-      min-width: var(--tap);
+      height: 64px;
       border: 4px solid #cbd5e1;
-      border-radius: 20px;
-      font-size: 28px;
+      border-radius: 18px;
+      font-size: 26px;
       font-weight: 900;
       color: #ffffff;
       text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
@@ -464,6 +471,299 @@
     .swatch-btn.active {
       transform: translateY(-3px) scale(1.04);
       border-color: #0f172a;
+    }
+
+    /* 4. POLA & LOGIKA */
+    .pattern-board {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 14px;
+      min-height: 200px;
+    }
+
+    .pattern-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pattern-slot {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      border: 3px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    .pattern-slot.blank {
+      border-style: dashed;
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary-dark);
+    }
+
+    .pattern-choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .pattern-choice {
+      height: 74px;
+      border-radius: 20px;
+      border: 3px solid #60a5fa;
+      background: var(--card);
+      font-size: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #93c5fd;
+    }
+
+    .pattern-choice:active {
+      transform: translateY(3px);
+    }
+
+    .pattern-choice.wrong {
+      background: #fef3c7;
+      border-color: var(--warn);
+      animation: shake 0.32s ease;
+    }
+
+    /* 5. SANDI RAHASIA */
+    .cipher-key {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: var(--card);
+      border: 3px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 8px;
+      flex-shrink: 0;
+    }
+
+    .cipher-key-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 4px 8px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .cipher-board {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 14px;
+    }
+
+    .cipher-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .cipher-slot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cipher-sym {
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .cipher-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 3px solid #94a3b8;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .cipher-box.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      transform: scale(1.06);
+    }
+
+    .cipher-box.filled {
+      border-color: var(--success);
+      background: #dcfce7;
+      color: var(--success);
+    }
+
+    .cipher-box.wrong {
+      border-color: var(--warn);
+      background: #fef3c7;
+      animation: shake 0.3s ease;
+    }
+
+    .cipher-letters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .letter-btn {
+      min-width: 58px;
+      height: 60px;
+      border: 3px solid #60a5fa;
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--primary-dark);
+      font-size: 26px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #93c5fd;
+    }
+
+    .letter-btn:active {
+      transform: translateY(3px);
+    }
+
+    /* 6. KOORDINAT BUAH */
+    .coord-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 10px;
+      min-height: 220px;
+    }
+
+    .coord-table {
+      display: grid;
+      grid-template-columns: 28px repeat(5, 1fr);
+      gap: 4px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .coord-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--primary-dark);
+      height: 28px;
+    }
+
+    .coord-cell {
+      aspect-ratio: 1 / 1;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(22px, 6vw, 30px);
+    }
+
+    .coord-cell.highlight-col,
+    .coord-cell.highlight-row {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .coord-cell.highlight-both {
+      background: #dbeafe;
+      border-color: var(--primary);
+    }
+
+    .coord-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .coord-step-hint {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: #dbeafe;
+      border-radius: 12px;
+      padding: 4px 10px;
+    }
+
+    .coord-btn-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 4px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .coord-btn-row.active-row {
+      background: #eff6ff;
+      border-color: #3b82f6;
+      animation: pulseSoft 1.5s infinite;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.25); }
+      50% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+    }
+
+    .coord-btn {
+      height: 50px;
+      border: 3px solid #60a5fa;
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--primary-dark);
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #93c5fd;
+    }
+
+    .coord-btn.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
     }
 
     @keyframes shake {
@@ -512,7 +812,7 @@
     }
 
     .next-btn {
-      height: 72px;
+      height: 70px;
       border: none;
       border-radius: 22px;
       background: var(--success);
@@ -550,6 +850,7 @@
       <button type="button" id="btnRepeat" class="icon-btn" aria-label="Ulangi Instruksi">🔁</button>
     </header>
 
+    <!-- MENU UTAMA (6 GAME) -->
     <main id="screenMenu" class="screen active">
       <div class="menu-grid">
         <button type="button" class="menu-card" data-game="count">
@@ -564,9 +865,22 @@
           <div class="menu-emoji">🎨</div>
           <div>Warna Angka</div>
         </button>
+        <button type="button" class="menu-card" data-game="pattern">
+          <div class="menu-emoji">🧩</div>
+          <div>Pola &amp; Logika</div>
+        </button>
+        <button type="button" class="menu-card" data-game="cipher">
+          <div class="menu-emoji">🔐</div>
+          <div>Sandi Rahasia</div>
+        </button>
+        <button type="button" class="menu-card" data-game="coord">
+          <div class="menu-emoji">🍓</div>
+          <div>Koordinat Buah</div>
+        </button>
       </div>
     </main>
 
+    <!-- 1. HITUNG BENDA -->
     <section id="screenCount" class="screen">
       <div class="target-banner">
         <span id="targetEmoji" class="target-emoji">🍎</span>
@@ -576,6 +890,7 @@
       <div id="answerRow" class="answer-row"></div>
     </section>
 
+    <!-- 2. BANTU KELINCI -->
     <section id="screenBunny" class="screen">
       <div class="bunny-board-wrap">
         <div id="bunnyGrid" class="bunny-grid"></div>
@@ -594,6 +909,7 @@
       </div>
     </section>
 
+    <!-- 3. WARNA ANGKA -->
     <section id="screenColor" class="screen">
       <div class="target-banner">
         <span id="colorShapeEmoji" class="target-emoji">❤️</span>
@@ -603,6 +919,47 @@
         <div id="colorGrid" class="color-grid"></div>
       </div>
       <div id="paletteRow" class="palette-row"></div>
+    </section>
+
+    <!-- 4. POLA & LOGIKA -->
+    <section id="screenPattern" class="screen">
+      <div class="target-banner">
+        <span id="patternBadge" class="target-emoji">🧩</span>
+        <span id="patternPrompt" class="target-label">Habis ini apa ya?</span>
+      </div>
+      <div class="pattern-board">
+        <div id="patternRow" class="pattern-row"></div>
+      </div>
+      <div id="patternChoices" class="pattern-choices"></div>
+    </section>
+
+    <!-- 5. SANDI RAHASIA -->
+    <section id="screenCipher" class="screen">
+      <div class="target-banner">
+        <span id="cipherClueEmoji" class="target-emoji">📖</span>
+        <span class="target-label">Pecahkan Kode!</span>
+      </div>
+      <div id="cipherKey" class="cipher-key"></div>
+      <div class="cipher-board">
+        <div id="cipherSlots" class="cipher-slots"></div>
+      </div>
+      <div id="cipherLetters" class="cipher-letters"></div>
+    </section>
+
+    <!-- 6. KOORDINAT BUAH -->
+    <section id="screenCoord" class="screen">
+      <div class="target-banner">
+        <span id="coordTargetEmoji" class="target-emoji">🍓</span>
+        <span id="coordTargetText" class="target-label">( Huruf , Angka )</span>
+      </div>
+      <div class="coord-wrap">
+        <div id="coordTable" class="coord-table"></div>
+      </div>
+      <div class="coord-controls">
+        <div id="coordStepHint" class="coord-step-hint">1. Pilih Huruf dulu (atas)</div>
+        <div id="coordCols" class="coord-btn-row active-row"></div>
+        <div id="coordRows" class="coord-btn-row"></div>
+      </div>
     </section>
   </div>
 
@@ -625,19 +982,26 @@
       window.addEventListener("error", (e) => showDebugError(e.message || "Script error"));
       window.addEventListener("unhandledrejection", (e) => showDebugError(String(e.reason || "Promise error")));
 
-      const STORAGE_KEY = "aktivitas_anak_v1_state";
+      const STORAGE_KEY = "kooley_kids_v2_state";
+      const GAME_KEYS = ["count", "bunny", "color", "pattern", "cipher", "coord"];
       let audioCtx = null;
+      let bgmTimer = null;
+      let bgmStep = 0;
+      let bgmDucking = false;
       let hasUserInteracted = false;
 
       const state = {
         screen: "menu",
         soundOn: true,
-        lastInstruction: "Halo teman Aubrey..! Yuk pilih permainan seru!",
+        lastInstruction: "Halo teman kecil! Yuk pilih permainan seru di Kooley Kids!",
         lastMood: "cheer",
         progress: {
           count: { level: 1, stars: 0 },
           bunny: { level: 1, stars: 0 },
-          color: { level: 1, stars: 0 }
+          color: { level: 1, stars: 0 },
+          pattern: { level: 1, stars: 0 },
+          cipher: { level: 1, stars: 0 },
+          coord: { level: 1, stars: 0 }
         },
         currentQuestion: null,
         bunnyLevel: null,
@@ -646,6 +1010,12 @@
         bumpCell: null,
         colorLevel: null,
         selectedColorCode: 1,
+        patternQuestion: null,
+        cipherQuestion: null,
+        cipherIndex: 0,
+        coordQuestion: null,
+        coordPickCol: null,
+        coordPickRow: null,
         locked: false
       };
 
@@ -723,13 +1093,59 @@
         }
       ];
 
+      // Pola warna, pola gambar berulang, dan pola logika bentuk
+      const PATTERN_BANK = [
+        { mode: "warna", items: ["🟡", "🟥", "🟡", "🟥"], choices: ["🟡", "🟥", "🟦"], answer: "🟡" },
+        { mode: "warna", items: ["🟦", "🟦", "🟩", "🟦", "🟦"], choices: ["🟩", "🟦", "🟨"], answer: "🟩" },
+        { mode: "warna", items: ["🟦", "🔴", "🔴", "🟦", "🔴"], choices: ["🔴", "🟦", "🟢"], answer: "🔴" },
+        { mode: "gambar", items: ["🍎", "🍌", "🍎", "🍌", "🍎"], choices: ["🍌", "🍎", "☀️"], answer: "🍌" },
+        { mode: "gambar", items: ["☀️", "☁️", "☁️", "☀️", "☁️"], choices: ["☁️", "☀️", "🌙"], answer: "☁️" },
+        { mode: "gambar", items: ["⭐", "🌙", "⭐", "🌙", "⭐"], choices: ["🌙", "⭐", "🚗"], answer: "🌙" },
+        { mode: "gambar", items: ["🚗", "🚂", "🚗", "🚂", "🚗"], choices: ["🚂", "🚗", "🌸"], answer: "🚂" },
+        { mode: "gambar", items: ["🌸", "🍃", "🍃", "🌸", "🍃"], choices: ["🍃", "🌸", "☀️"], answer: "🍃" },
+        { mode: "bentuk", items: ["🟥", "🟥", "🟡", "🟥", "🟥"], choices: ["🟡", "🟥", "🔺"], answer: "🟡" },
+        { mode: "bentuk", items: ["🔺", "🟩", "🔺", "🟩", "🔺"], choices: ["🟩", "🔺", "🟣"], answer: "🟩" },
+        { mode: "bentuk", items: ["⭐", "🟣", "🟣", "⭐", "🟣"], choices: ["🟣", "⭐", "🌙"], answer: "🟣" },
+        { mode: "bentuk", items: ["🟢", "🔺", "🟨", "🟢", "🔺"], choices: ["🟨", "🟢", "🔺"], answer: "🟨" }
+      ];
+
+      // Kunci simbol untuk Sandi Rahasia
+      const CIPHER_MAP = {
+        A: "⭐", B: "⚫", D: "🔺", E: "⬛", I: "🔷",
+        K: "🌸", L: "☁️", M: "☀️", N: "✨", O: "❤️",
+        P: "🍀", R: "🌙", S: "⚓", T: "⚡", U: "☂️"
+      };
+
+      const CIPHER_WORDS = [
+        { word: "BUKU", emoji: "📖" },
+        { word: "SAPI", emoji: "🐄" },
+        { word: "MATA", emoji: "👀" },
+        { word: "BALON", emoji: "🎈" },
+        { word: "SEPATU", emoji: "👟" }
+      ];
+
+      // Peta buah untuk Koordinat Buah (A-E x 1-5)
+      const COORD_FRUITS = [
+        { emoji: "🍓", name: "Stroberi", col: "B", row: 1 },
+        { emoji: "🍇", name: "Anggur", col: "E", row: 1 },
+        { emoji: "🍌", name: "Pisang", col: "C", row: 2 },
+        { emoji: "🍊", name: "Jeruk", col: "A", row: 3 },
+        { emoji: "🍉", name: "Semangka", col: "D", row: 3 },
+        { emoji: "🍎", name: "Apel", col: "B", row: 4 },
+        { emoji: "🍍", name: "Nanas", col: "E", row: 4 },
+        { emoji: "🍒", name: "Ceri", col: "C", row: 5 }
+      ];
+
       const PHRASES = {
-        menu: ["Halo teman Aubrey.. Yuk pilih permainan seru!", "Hai teman Aubrey..! Mau main apa hari ini?"],
+        menu: ["Halo teman kecil! Yuk pilih permainan seru di Kooley Kids!"],
         win: ["Yeay! Hebat sekali!", "Wih, pintar banget! Ayo lanjut!", "Hore! Kamu berhasil!"],
         levelup: ["Keren banget! Sekarang naik ke level {lv}!", "Hebat! Level {lv} menantimu!"],
         retryCount: ["Hampir pas! Yuk hitung pelan-pelan lagi!", "Coba hitung sekali lagi ya, pasti bisa!"],
         retryBunny: ["Ups, kelincinya belum ketemu wortel. Yuk susun panah lagi!", "Hampir sampai! Coba atur ulang jalannya ya!"],
-        retryColor: ["Kotak itu belum pas warnanya. Coba pilih warna yang sama ya!", "Yuk cek angkanya lagi!"]
+        retryColor: ["Kotak itu belum pas warnanya. Coba pilih warna yang sama ya!", "Yuk cek angkanya lagi!"],
+        retryPattern: ["Coba perhatikan urutan gambarnya lagi ya!"],
+        retryCipher: ["Hurufnya belum pas, coba lihat kunci kode di atas ya!"],
+        retryCoord: ["Belum tepat. Lihat huruf kolom di atas, lalu angka baris di samping ya!"]
       };
 
       function pickPhrase(list) {
@@ -746,7 +1162,7 @@
           if (!raw) return;
           const parsed = JSON.parse(raw);
           if (parsed && parsed.progress) {
-            for (const key of ["count", "bunny", "color"]) {
+            for (const key of GAME_KEYS) {
               if (parsed.progress[key]) {
                 state.progress[key].level = Math.max(1, Number(parsed.progress[key].level) || 1);
                 state.progress[key].stars = Math.min(2, Math.max(0, Number(parsed.progress[key].stars) || 0));
@@ -766,17 +1182,71 @@
         } catch (_) {}
       }
 
+      // Web Audio API Backsound ceria (0 KB, auto-ducking saat TTS bicara)
+      const BGM_MELODY = [
+        523.25, 659.25, 783.99, 659.25,
+        587.33, 698.46, 880.00, 698.46,
+        523.25, 659.25, 783.99, 1046.50,
+        783.99, 659.25, 587.33, 0
+      ];
+
+      function ensureAudioCtx() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function startBGM() {
+        if (bgmTimer || !state.soundOn || !hasUserInteracted) return;
+        bgmTimer = setInterval(() => {
+          if (!state.soundOn || document.hidden) return;
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          const freq = BGM_MELODY[bgmStep % BGM_MELODY.length];
+          bgmStep++;
+          if (!freq) return;
+
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const vol = bgmDucking ? 0.012 : 0.032;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        }, 420);
+      }
+
+      function stopBGM() {
+        if (bgmTimer) {
+          clearInterval(bgmTimer);
+          bgmTimer = null;
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopBGM();
+        else if (state.soundOn && hasUserInteracted) startBGM();
+      });
+
+      // TTS dengan nada ramah & tempo santai ("Halo teman kecil")
       async function speak(text, mood = "play", force = false) {
         state.lastInstruction = text;
         state.lastMood = mood;
         if (!state.soundOn || !text) return;
 
-        // Lebih tenang & ramah untuk anak
-const profile = mood === "cheer"
-  ? { rate: 0.84, pitch: 1.18 }
-  : mood === "gentle"
-  ? { rate: 0.78, pitch: 1.08 }
-  : { rate: 0.82, pitch: 1.14 };
+        const profile = mood === "cheer"
+          ? { rate: 0.84, pitch: 1.18 }
+          : mood === "gentle"
+          ? { rate: 0.78, pitch: 1.08 }
+          : { rate: 0.82, pitch: 1.14 };
 
         const capTts = window.Capacitor &&
           window.Capacitor.Plugins &&
@@ -784,10 +1254,14 @@ const profile = mood === "cheer"
 
         if (capTts && typeof capTts.speak === "function") {
           try {
+            bgmDucking = true;
             if (typeof capTts.stop === "function") await capTts.stop().catch(() => {});
             await capTts.speak({ text, lang: "id-ID", rate: profile.rate, pitch: profile.pitch, volume: 1.0 });
-            return;
-          } catch (_) {}
+          } catch (_) {
+          } finally {
+            bgmDucking = false;
+          }
+          return;
         }
 
         if (!force && !hasUserInteracted) return;
@@ -799,32 +1273,35 @@ const profile = mood === "cheer"
             utter.lang = "id-ID";
             utter.rate = profile.rate;
             utter.pitch = profile.pitch;
+            utter.onstart = () => { bgmDucking = true; };
+            utter.onend = () => { bgmDucking = false; };
+            utter.onerror = () => { bgmDucking = false; };
             const voices = window.speechSynthesis.getVoices();
             const idVoice = voices.find((v) => /id(-|_)?ID/i.test(v.lang));
             if (idVoice) utter.voice = idVoice;
             window.speechSynthesis.speak(utter);
-          } catch (_) {}
+          } catch (_) {
+            bgmDucking = false;
+          }
         }
       }
 
       function playTone(type) {
         if (!state.soundOn) return;
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          if (!audioCtx) audioCtx = new AudioCtx();
-          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-          const now = audioCtx.currentTime;
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
 
           const note = (freq, start, dur, wave = "sine", vol = 0.14) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
             osc.type = wave;
             osc.frequency.setValueAtTime(freq, now + start);
             gain.gain.setValueAtTime(vol, now + start);
             gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
             osc.connect(gain);
-            gain.connect(audioCtx.destination);
+            gain.connect(ctx.destination);
             osc.start(now + start);
             osc.stop(now + start + dur + 0.02);
           };
@@ -855,6 +1332,9 @@ const profile = mood === "cheer"
         screenCount: document.getElementById("screenCount"),
         screenBunny: document.getElementById("screenBunny"),
         screenColor: document.getElementById("screenColor"),
+        screenPattern: document.getElementById("screenPattern"),
+        screenCipher: document.getElementById("screenCipher"),
+        screenCoord: document.getElementById("screenCoord"),
         targetEmoji: document.getElementById("targetEmoji"),
         targetName: document.getElementById("targetName"),
         countField: document.getElementById("countField"),
@@ -868,6 +1348,19 @@ const profile = mood === "cheer"
         colorShapeName: document.getElementById("colorShapeName"),
         colorGrid: document.getElementById("colorGrid"),
         paletteRow: document.getElementById("paletteRow"),
+        patternPrompt: document.getElementById("patternPrompt"),
+        patternRow: document.getElementById("patternRow"),
+        patternChoices: document.getElementById("patternChoices"),
+        cipherClueEmoji: document.getElementById("cipherClueEmoji"),
+        cipherKey: document.getElementById("cipherKey"),
+        cipherSlots: document.getElementById("cipherSlots"),
+        cipherLetters: document.getElementById("cipherLetters"),
+        coordTargetEmoji: document.getElementById("coordTargetEmoji"),
+        coordTargetText: document.getElementById("coordTargetText"),
+        coordStepHint: document.getElementById("coordStepHint"),
+        coordTable: document.getElementById("coordTable"),
+        coordCols: document.getElementById("coordCols"),
+        coordRows: document.getElementById("coordRows"),
         celebrateOverlay: document.getElementById("celebrateOverlay"),
         modalEmoji: document.getElementById("modalEmoji"),
         modalTitle: document.getElementById("modalTitle"),
@@ -875,7 +1368,7 @@ const profile = mood === "cheer"
       };
 
       function updateTopbar() {
-        const key = state.screen === "bunny" ? "bunny" : state.screen === "color" ? "color" : "count";
+        const key = GAME_KEYS.includes(state.screen) ? state.screen : "count";
         const prog = state.progress[key];
         els.levelBadge.textContent = "Lv " + prog.level;
         const filled = "★".repeat(prog.stars);
@@ -895,12 +1388,18 @@ const profile = mood === "cheer"
         els.screenCount.classList.toggle("active", name === "count");
         els.screenBunny.classList.toggle("active", name === "bunny");
         els.screenColor.classList.toggle("active", name === "color");
+        els.screenPattern.classList.toggle("active", name === "pattern");
+        els.screenCipher.classList.toggle("active", name === "cipher");
+        els.screenCoord.classList.toggle("active", name === "coord");
         updateTopbar();
 
         if (name === "menu") speak(pickPhrase(PHRASES.menu), "cheer");
         else if (name === "count") generateCountQuestion();
         else if (name === "bunny") generateBunnyLevel();
         else if (name === "color") generateColorLevel();
+        else if (name === "pattern") generatePatternQuestion();
+        else if (name === "cipher") generateCipherQuestion();
+        else if (name === "coord") generateCoordQuestion();
       }
 
       function rewardProgress(gameKey) {
@@ -930,6 +1429,7 @@ const profile = mood === "cheer"
         }
       }
 
+      /* ================= 1. HITUNG BENDA ================= */
       function pickNonOverlappingPositions(count, minDistPct) {
         const pts = [];
         let attempts = 0;
@@ -976,7 +1476,7 @@ const profile = mood === "cheer"
           div.textContent = it.emoji;
           div.style.left = it.x + "%";
           div.style.top = it.y + "%";
-          if (level === 1) div.style.fontSize = "66px";
+          if (level === 1) div.style.fontSize = "64px";
           els.countField.appendChild(div);
         }
 
@@ -1008,6 +1508,7 @@ const profile = mood === "cheer"
         }
       }
 
+      /* ================= 2. BANTU KELINCI (DENGAN PREVIEW JALUR) ================= */
       function hasPathBFS(size, start, goal, obstacles) {
         const obsSet = new Set(obstacles.map((o) => o.r + "," + o.c));
         const queue = [start];
@@ -1126,13 +1627,10 @@ const profile = mood === "cheer"
             if (state.runningSteps.some((s) => s.r === r && s.c === c)) cell.classList.add("active-step");
             if (state.bumpCell && state.bumpCell.r === r && state.bumpCell.c === c) cell.classList.add("bump");
 
-            if (isBunny) {
-              cell.textContent = "🐰";
-            } else if (obs) {
-              cell.textContent = obs.emoji;
-            } else if (isGoal) {
-              cell.textContent = "🥕";
-            } else if (!state.locked && preview.map.has(key)) {
+            if (isBunny) cell.textContent = "🐰";
+            else if (obs) cell.textContent = obs.emoji;
+            else if (isGoal) cell.textContent = "🥕";
+            else if (!state.locked && preview.map.has(key)) {
               const marker = document.createElement("span");
               marker.className = "preview-arrow";
               marker.textContent = preview.map.get(key);
@@ -1150,7 +1648,7 @@ const profile = mood === "cheer"
           const hint = document.createElement("span");
           hint.textContent = "⬇️ ⬅️ ➡️ ⬆️";
           hint.style.opacity = "0.45";
-          hint.style.fontSize = "24px";
+          hint.style.fontSize = "22px";
           hint.style.paddingLeft = "8px";
           els.queueStrip.appendChild(hint);
           return;
@@ -1228,6 +1726,7 @@ const profile = mood === "cheer"
         }
       }
 
+      /* ================= 3. WARNA ANGKA ================= */
       function generateColorLevel() {
         state.locked = false;
         const level = state.progress.color.level;
@@ -1261,20 +1760,10 @@ const profile = mood === "cheer"
           filledGrid.push(rowF);
         }
 
-        state.colorLevel = {
-          size,
-          tpl,
-          palette,
-          targetGrid,
-          filledGrid,
-          totalFillable,
-          filledCount: 0
-        };
+        state.colorLevel = { size, tpl, palette, targetGrid, filledGrid, totalFillable, filledCount: 0 };
         state.selectedColorCode = palette[0].code;
-
         els.colorShapeEmoji.textContent = tpl.emoji;
         els.colorShapeName.textContent = tpl.name;
-
         renderColorPalette();
         renderColorGrid();
         speak("Warnai gambar " + tpl.name + " sesuai angkanya ya!", "play");
@@ -1284,14 +1773,12 @@ const profile = mood === "cheer"
         const lv = state.colorLevel;
         if (!lv) return;
         els.paletteRow.innerHTML = "";
-
         for (const p of lv.palette) {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "swatch-btn" + (p.code === state.selectedColorCode ? " active" : "");
           btn.style.background = p.hex;
           btn.textContent = String(p.code);
-          btn.setAttribute("aria-label", "Warna " + p.name + " angka " + p.code);
           btn.addEventListener("click", () => {
             playTone("pop");
             state.selectedColorCode = p.code;
@@ -1328,7 +1815,6 @@ const profile = mood === "cheer"
               btn.textContent = String(code);
               btn.addEventListener("click", () => handleColorCell(r, c, code, btn));
             }
-
             els.colorGrid.appendChild(btn);
           }
         }
@@ -1359,8 +1845,278 @@ const profile = mood === "cheer"
         }
       }
 
+      /* ================= 4. POLA & LOGIKA ================= */
+      function generatePatternQuestion() {
+        state.locked = false;
+        const lv = state.progress.pattern.level;
+        const pool = lv === 1 ? PATTERN_BANK.slice(0, 6) : PATTERN_BANK;
+        const q = pool[randInt(0, pool.length - 1)];
+        state.patternQuestion = q;
+
+        const labelMap = {
+          warna: "Habis ini warna apa ya?",
+          gambar: "Habis ini gambar apa ya?",
+          bentuk: "Habis ini bentuk apa ya?"
+        };
+        els.patternPrompt.textContent = labelMap[q.mode] || "Habis ini apa ya?";
+        els.patternRow.innerHTML = "";
+        q.items.forEach((sym) => {
+          const d = document.createElement("div");
+          d.className = "pattern-slot";
+          d.textContent = sym;
+          els.patternRow.appendChild(d);
+        });
+
+        const blank = document.createElement("div");
+        blank.className = "pattern-slot blank";
+        blank.textContent = "?";
+        els.patternRow.appendChild(blank);
+
+        els.patternChoices.innerHTML = "";
+        const shuffled = [...q.choices].sort(() => Math.random() - 0.5);
+        shuffled.forEach((sym) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pattern-choice";
+          btn.textContent = sym;
+          btn.addEventListener("click", () => {
+            if (state.locked) return;
+            if (sym === q.answer) {
+              state.locked = true;
+              blank.textContent = sym;
+              blank.classList.remove("blank");
+              rewardProgress("pattern");
+            } else {
+              btn.classList.remove("wrong");
+              void btn.offsetWidth;
+              btn.classList.add("wrong");
+              playTone("retry");
+              speak(pickPhrase(PHRASES.retryPattern), "gentle");
+            }
+          });
+          els.patternChoices.appendChild(btn);
+        });
+
+        speak("Lihat urutannya ya. " + els.patternPrompt.textContent, "play");
+      }
+
+      /* ================= 5. SANDI RAHASIA ================= */
+      function generateCipherQuestion() {
+        state.locked = false;
+        const lv = state.progress.cipher.level;
+        const pool = lv === 1 ? CIPHER_WORDS.slice(0, 3) : CIPHER_WORDS;
+        const q = pool[randInt(0, pool.length - 1)];
+        state.cipherQuestion = q;
+        state.cipherIndex = 0;
+
+        els.cipherClueEmoji.textContent = q.emoji;
+
+        // Bangun kunci kode (huruf unik dari kata + 1 huruf pengecoh)
+        const uniqueLetters = [...new Set(q.word.split(""))];
+        const allKeys = Object.keys(CIPHER_MAP).filter((k) => !uniqueLetters.includes(k));
+        if (allKeys.length > 0) uniqueLetters.push(allKeys[randInt(0, allKeys.length - 1)]);
+        const displayKeys = uniqueLetters.sort();
+
+        els.cipherKey.innerHTML = "";
+        displayKeys.forEach((letter) => {
+          const chip = document.createElement("div");
+          chip.className = "cipher-key-item";
+          chip.textContent = CIPHER_MAP[letter] + " = " + letter;
+          els.cipherKey.appendChild(chip);
+        });
+
+        renderCipherSlots();
+
+        els.cipherLetters.innerHTML = "";
+        displayKeys.forEach((letter) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "letter-btn";
+          btn.textContent = letter;
+          btn.addEventListener("click", () => handleCipherPick(letter));
+          els.cipherLetters.appendChild(btn);
+        });
+
+        speak("Pecahkan kode rahasia! Lihat simbolnya lalu pilih huruf yang sama.", "play");
+      }
+
+      function renderCipherSlots(wrongIdx = -1) {
+        const q = state.cipherQuestion;
+        if (!q) return;
+        els.cipherSlots.innerHTML = "";
+        q.word.split("").forEach((ch, idx) => {
+          const wrap = document.createElement("div");
+          wrap.className = "cipher-slot-wrap";
+          const sym = document.createElement("div");
+          sym.className = "cipher-sym";
+          sym.textContent = CIPHER_MAP[ch];
+          const box = document.createElement("div");
+          box.className = "cipher-box";
+          if (idx < state.cipherIndex) {
+            box.classList.add("filled");
+            box.textContent = ch;
+          } else if (idx === state.cipherIndex) {
+            box.classList.add("active");
+            if (idx === wrongIdx) box.classList.add("wrong");
+            box.textContent = "?";
+          }
+          wrap.appendChild(sym);
+          wrap.appendChild(box);
+          els.cipherSlots.appendChild(wrap);
+        });
+      }
+
+      function handleCipherPick(letter) {
+        const q = state.cipherQuestion;
+        if (!q || state.locked) return;
+        const expected = q.word[state.cipherIndex];
+        if (letter === expected) {
+          playTone("step");
+          state.cipherIndex += 1;
+          renderCipherSlots();
+          if (state.cipherIndex >= q.word.length) {
+            state.locked = true;
+            speak("Keren! Katanya adalah " + q.word.toLowerCase(), "cheer");
+            rewardProgress("cipher");
+          }
+        } else {
+          playTone("retry");
+          renderCipherSlots(state.cipherIndex);
+          speak(pickPhrase(PHRASES.retryCipher), "gentle");
+        }
+      }
+
+      /* ================= 6. KOORDINAT BUAH ================= */
+      const COLS = ["A", "B", "C", "D", "E"];
+      const ROWS = [1, 2, 3, 4, 5];
+
+      function generateCoordQuestion() {
+        state.locked = false;
+        state.coordPickCol = null;
+        state.coordPickRow = null;
+        const target = COORD_FRUITS[randInt(0, COORD_FRUITS.length - 1)];
+        state.coordQuestion = target;
+
+        els.coordTargetEmoji.textContent = target.emoji;
+        updateCoordLabel();
+        renderCoordBoard();
+        renderCoordButtons();
+
+        speak("Ayo cari buah " + target.name + "! Pilih hurufnya dulu di atas, lalu angkanya di samping ya.", "play");
+      }
+
+      function updateCoordLabel() {
+        const c = state.coordPickCol || "Huruf";
+        const r = state.coordPickRow || "Angka";
+        els.coordTargetText.textContent = "( " + c + " , " + r + " )";
+
+        if (!state.coordPickCol) {
+          els.coordStepHint.textContent = "1. Pilih Huruf dulu (atas)";
+          els.coordCols.classList.add("active-row");
+          els.coordRows.classList.remove("active-row");
+        } else {
+          els.coordStepHint.textContent = "2. Sekarang pilih Angka (samping)";
+          els.coordCols.classList.remove("active-row");
+          els.coordRows.classList.add("active-row");
+        }
+      }
+
+      function renderCoordBoard() {
+        els.coordTable.innerHTML = "";
+        const corner = document.createElement("div");
+        corner.className = "coord-hdr";
+        els.coordTable.appendChild(corner);
+
+        COLS.forEach((col) => {
+          const hdr = document.createElement("div");
+          hdr.className = "coord-hdr";
+          hdr.textContent = col;
+          els.coordTable.appendChild(hdr);
+        });
+
+        ROWS.forEach((row) => {
+          const rhdr = document.createElement("div");
+          rhdr.className = "coord-hdr";
+          rhdr.textContent = String(row);
+          els.coordTable.appendChild(rhdr);
+
+          COLS.forEach((col) => {
+            const cell = document.createElement("div");
+            cell.className = "coord-cell";
+            const matchCol = state.coordPickCol === col;
+            const matchRow = state.coordPickRow === row;
+            if (matchCol && matchRow) cell.classList.add("highlight-both");
+            else if (matchCol) cell.classList.add("highlight-col");
+            else if (matchRow) cell.classList.add("highlight-row");
+
+            const fruit = COORD_FRUITS.find((f) => f.col === col && f.row === row);
+            if (fruit) cell.textContent = fruit.emoji;
+            els.coordTable.appendChild(cell);
+          });
+        });
+      }
+
+      function renderCoordButtons() {
+        els.coordCols.innerHTML = "";
+        COLS.forEach((col) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "coord-btn" + (state.coordPickCol === col ? " selected" : "");
+          btn.textContent = col;
+          btn.addEventListener("click", () => {
+            if (state.locked) return;
+            playTone("pop");
+            state.coordPickCol = col;
+            updateCoordLabel();
+            renderCoordBoard();
+            renderCoordButtons();
+            checkCoordAnswer();
+          });
+          els.coordCols.appendChild(btn);
+        });
+
+        els.coordRows.innerHTML = "";
+        ROWS.forEach((row) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "coord-btn" + (state.coordPickRow === row ? " selected" : "");
+          btn.textContent = String(row);
+          btn.addEventListener("click", () => {
+            if (state.locked) return;
+            playTone("pop");
+            state.coordPickRow = row;
+            updateCoordLabel();
+            renderCoordBoard();
+            renderCoordButtons();
+            checkCoordAnswer();
+          });
+          els.coordRows.appendChild(btn);
+        });
+      }
+
+      function checkCoordAnswer() {
+        if (!state.coordPickCol || !state.coordPickRow || !state.coordQuestion) return;
+        if (state.coordPickCol === state.coordQuestion.col && state.coordPickRow === state.coordQuestion.row) {
+          state.locked = true;
+          rewardProgress("coord");
+        } else {
+          playTone("retry");
+          speak(pickPhrase(PHRASES.retryCoord), "gentle");
+          setTimeout(() => {
+            if (state.locked) return;
+            state.coordPickCol = null;
+            state.coordPickRow = null;
+            updateCoordLabel();
+            renderCoordBoard();
+            renderCoordButtons();
+          }, 600);
+        }
+      }
+
+      /* ================= EVENT GLOBAL ================= */
       document.addEventListener("pointerdown", () => {
         hasUserInteracted = true;
+        if (state.soundOn) startBGM();
       }, { once: true });
 
       document.addEventListener("click", (e) => {
@@ -1409,7 +2165,13 @@ const profile = mood === "cheer"
         state.soundOn = !state.soundOn;
         saveProgress();
         updateTopbar();
-        if (state.soundOn) speak(state.lastInstruction, state.lastMood, true);
+        if (state.soundOn) {
+          startBGM();
+          speak(state.lastInstruction, state.lastMood, true);
+        } else {
+          stopBGM();
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        }
       });
 
       els.btnRepeat.addEventListener("click", () => {
@@ -1426,6 +2188,9 @@ const profile = mood === "cheer"
           renderBunnyQueue();
           generateBunnyLevel();
         } else if (state.screen === "color") generateColorLevel();
+        else if (state.screen === "pattern") generatePatternQuestion();
+        else if (state.screen === "cipher") generateCipherQuestion();
+        else if (state.screen === "coord") generateCoordQuestion();
       });
 
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
